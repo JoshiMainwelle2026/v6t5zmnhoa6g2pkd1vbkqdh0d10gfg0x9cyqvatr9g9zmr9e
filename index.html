@@ -365,18 +365,18 @@ const TXT={
 function kpis(){
  const A=D.account,P=D[plat];
  const k=plat==='ig'?[
-  [fk(A.ig.reach),'Reichweite, 28 Tage',(A.ig.reach_change>=0?'+':'')+f1(A.ig.reach_change)+' % zum Vorzeitraum'],
   [fk(A.ig.views),'Aufrufe, 28 Tage',(A.ig.views_change>=0?'+':'')+f1(A.ig.views_change)+' % zum Vorzeitraum'],
+  [fk(A.ig.reach),'Reichweite, 28 Tage',(A.ig.reach_change>=0?'+':'')+f1(A.ig.reach_change)+' % zum Vorzeitraum'],
   [f1(A.ig.reach_nonfollowers/(A.ig.reach_nonfollowers+A.ig.reach_followers)*100)+' %','Discovery-Quote (Reichweite von Nicht-Followern)',''],
   ['+'+f0(A.ig.new_followers-A.ig.lost_followers),'Follower netto, 28 Tage',f0(A.ig.new_followers)+' neu, '+f0(A.ig.lost_followers)+' verloren'],
-  [f1(P.totals.score_med),'Mainwelle-Score (Median)','pro 1.000 Aufrufe'],
-  [f0(P.totals.posts),'Feed-Posts, 90 Tage',f0(A.ig.followers)+' Follower']
+  [f0(P.totals.posts),'Feed-Posts, 90 Tage',f0(A.ig.followers)+' Follower'],
+  [f1(P.totals.score_med),'Mainwelle-Score (Median)','pro 1.000 Aufrufe']
  ]:[
-  ['1,4 Mio.','Aufrufe, 28 Tage',(A.fb.views_change>=0?'+':'')+f1(A.fb.views_change)+' % zum Vorzeitraum'],
+  [fk(A.fb.views),'Aufrufe, 28 Tage',(A.fb.views_change>=0?'+':'')+f1(A.fb.views_change)+' % zum Vorzeitraum'],
   [f1(A.fb.views_nonfollowers_pct)+' %','Aufrufe von Nicht-Followern',''],
   ['+'+f0(A.fb.net),'Follower netto, 28 Tage',f0(A.fb.new_followers)+' neu, '+f0(A.fb.lost_followers)+' verloren'],
-  [f1(P.totals.score_med),'Mainwelle-Score (Median)','pro 1.000 Aufrufe'],
-  [f0(P.totals.posts),'Posts, 90 Tage',f0(A.fb.followers)+' Follower']
+  [f0(P.totals.posts),'Posts, 90 Tage',f0(A.fb.followers)+' Follower'],
+  [f1(P.totals.score_med),'Mainwelle-Score (Median)','pro 1.000 Aufrufe']
  ];
  $('kpis').innerHTML=k.map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]?`<br><i>${esc(x[2])}</i>`:''}</div>`).join('');
  $('h1').textContent=q(TXT[plat].h1);$('lede').textContent=TXT[plat].lede;
